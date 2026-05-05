@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Interpreter Dialer Auto-Answer",
+  "version": "1.2.0",
+  "description": "Automatically answers incoming calls on the FutureGroup Interpreter Manager dialer when the button turns orange/yellow.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://futuregroup.interpretmanager.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://futuregroup.interpretmanager.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

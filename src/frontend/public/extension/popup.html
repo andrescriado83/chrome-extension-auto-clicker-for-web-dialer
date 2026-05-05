@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-Answer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      padding: 0 0 8px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.2;
+    }
+
+    .header-text p {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    .body { padding: 14px 18px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #1e293b;
+      border: 1px solid #2d3748;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .toggle-row.on  { border-color: rgba(34,197,94,0.3); }
+    .toggle-row.off { border-color: rgba(239,68,68,0.3); }
+
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-label .status-text {
+      font-size: 14px;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .toggle-label .status-text.on  { color: #22c55e; }
+    .toggle-label .status-text.off { color: #ef4444; }
+
+    .toggle-label .sub-text {
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    /* Custom toggle switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: #374151;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #94a3b8;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    input:checked + .slider { background: #166534; }
+    input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #22c55e;
+    }
+
+    .info-box {
+      background: #1e293b;
+      border: 1px solid #2d3748;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .info-box strong { color: #cbd5e1; }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+      background: #22c55e;
+      animation: pulse 1.8s ease infinite;
+    }
+
+    .dot.off {
+      background: #64748b;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+
+    .footer {
+      padding: 8px 18px 4px;
+      font-size: 9.5px;
+      color: #334155;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📞</div>
+    <div class="header-text">
+      <h1>Interpreter Auto-Answer</h1>
+      <p>futuregroup.interpretmanager.com</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="toggle-row on" id="toggleRow">
+      <div class="toggle-label">
+        <span class="status-text on" id="statusText">Auto-answer: ON</span>
+        <span class="sub-text" id="subText">Watching for orange/yellow button</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggleCheckbox" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="info-box">
+      <span class="dot" id="dot"></span>
+      <strong>How it works:</strong> Detects when the answer button
+      changes color from <strong style="color:#33c7a9">turquoise</strong>
+      to <strong style="color:#f59e0b">orange/yellow</strong>
+      and clicks it instantly (&sim;50ms). Also watches for
+      &ldquo;Click to Answer&rdquo; text as a fallback.
+    </div>
+  </div>
+
+  <div class="footer">v1.2 &bull; Color-change detection active</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
